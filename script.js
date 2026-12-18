@@ -25,7 +25,13 @@
     $('interest-bar').style.width = (100 - principalPct) + '%';
     $('loan-summary').textContent = months.toLocaleString() + ' monthly payments over ' + (months / 12).toLocaleString(undefined,{maximumFractionDigits:1}) + ' years.';
   }
-  $('loan-form').addEventListener('submit', (event) => {event.preventDefault(); calculateLoan();});
+  $('loan-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = {amount:Number($('loan-amount').value), rate:Number($('loan-rate').value), years:Number($('loan-years').value), currency:currency.value};
+    if (!(data.amount > 0) || !(data.rate >= 0) || !(data.years > 0) || !Number.isFinite(data.amount + data.rate + data.years)) return;
+    sessionStorage.setItem('calcnest-result', JSON.stringify(data));
+    window.location.href = 'results.html?type=loan';
+  });
   ['loan-amount','loan-rate','loan-years'].forEach(id => $(id).addEventListener('input', calculateLoan));
   currency.addEventListener('change', () => { $('currency-symbol').textContent = symbols[currency.value] || currency.value; calculateLoan(); });
 
@@ -66,7 +72,16 @@
     $('bmi-marker').style.left = marker + '%';
     $('bmi-note').textContent = 'For adults aged 20 and over, a BMI of 18.5–24.9 is generally considered the healthy range.';
   }
-  $('bmi-form').addEventListener('submit', (event) => {event.preventDefault(); calculateBmi();});
+  $('bmi-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = unit === 'metric'
+      ? {unit, height:Number($('height-cm').value), weight:Number($('weight-kg').value)}
+      : {unit, feet:Number($('height-ft').value), inches:Number($('height-in').value), weight:Number($('weight-lb').value)};
+    const heightOk = unit === 'metric' ? data.height > 0 : (data.feet * 12 + data.inches) > 0;
+    if (!heightOk || !(data.weight > 0) || !Number.isFinite(data.weight)) return;
+    sessionStorage.setItem('calcnest-result', JSON.stringify(data));
+    window.location.href = 'results.html?type=bmi';
+  });
   ['height-cm','weight-kg','height-ft','height-in','weight-lb'].forEach(id => $(id).addEventListener('input', calculateBmi));
   $('year').textContent = new Date().getFullYear();
   calculateLoan();
