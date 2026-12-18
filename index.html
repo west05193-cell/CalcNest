@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Free online loan and BMI calculators. Estimate monthly loan payments, total interest, body mass index and healthy weight range.">
+  <meta name="keywords" content="loan calculator, EMI calculator, BMI calculator, body mass index, free calculator">
+  <meta property="og:title" content="CalcNest — Free Online Calculators">
+  <meta property="og:description" content="Simple, private and free loan and BMI calculators.">
+  <title>CalcNest — Free Loan & BMI Calculators</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CalcNest home"><span class="brand-mark">C</span> CalcNest</a>
+    <nav aria-label="Main navigation">
+      <a href="#loan">Loan Calculator</a>
+      <a href="#bmi">BMI Calculator</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">FREE · SIMPLE · PRIVATE</span>
+      <h1>Smart calculations.<br><span>Clear decisions.</span></h1>
+      <p>Useful calculators for everyday life. No sign-up, no fees — your calculations stay in your browser.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#loan">Calculate a loan</a>
+        <a class="button button-light" href="#bmi">Check your BMI</a>
+      </div>
+      <div class="trust-row"><span>✓ No account needed</span><span>✓ Mobile friendly</span><span>✓ Private by design</span></div>
+    </section>
+
+    <section class="calculator-section" id="loan">
+      <div class="section-heading">
+        <div><span class="eyebrow">01 / FINANCE</span><h2>Loan Calculator</h2><p>Estimate your monthly payment and understand the total cost of borrowing.</p></div>
+        <span class="section-icon" aria-hidden="true">↗</span>
+      </div>
+      <div class="calculator-card loan-grid">
+        <form id="loan-form" class="form-panel">
+          <div class="field">
+            <label for="loan-amount">Loan amount</label>
+            <div class="input-wrap"><span class="prefix" id="currency-symbol">$</span><input id="loan-amount" type="number" min="1" max="100000000000" step="any" value="25000" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="loan-rate">Annual interest rate (%)</label><input id="loan-rate" type="number" min="0" max="100" step="any" value="7.5" required></div>
+            <div class="field"><label for="loan-years">Loan term (years)</label><input id="loan-years" type="number" min="0.1" max="100" step="0.1" value="5" required></div>
+          </div>
+          <div class="field">
+            <label for="loan-currency">Currency</label>
+            <select id="loan-currency"><option value="USD">US Dollar (USD)</option><option value="BDT">Bangladeshi Taka (BDT)</option><option value="EUR">Euro (EUR)</option><option value="GBP">British Pound (GBP)</option><option value="INR">Indian Rupee (INR)</option><option value="CAD">Canadian Dollar (CAD)</option><option value="AUD">Australian Dollar (AUD)</option></select>
+          </div>
+          <button class="button button-primary button-full" type="submit">Calculate payment <span>→</span></button>
+          <p class="form-note">Estimates exclude taxes, fees and insurance.</p>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <span class="result-label">ESTIMATED MONTHLY PAYMENT</span>
+          <div class="monthly-payment" id="monthly-payment">$500.95</div>
+          <div class="result-divider"></div>
+          <div class="result-line"><span>Total principal</span><strong id="total-principal">$25,000.00</strong></div>
+          <div class="result-line"><span>Total interest</span><strong id="total-interest">$5,057.00</strong></div>
+          <div class="result-line result-total"><span>Total payment</span><strong id="total-payment">$30,057.00</strong></div>
+          <div class="bar-label"><span>Principal</span><span>Interest</span></div>
+          <div class="payment-bar"><span id="principal-bar"></span><span id="interest-bar"></span></div>
+          <p class="result-footnote" id="loan-summary">60 monthly payments over 5 years.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator-section bmi-section" id="bmi">
+      <div class="section-heading">
+        <div><span class="eyebrow">02 / WELLNESS</span><h2>BMI Calculator</h2><p>Calculate your Body Mass Index using your height and weight.</p></div>
+        <span class="section-icon" aria-hidden="true">⌁</span>
+      </div>
+      <div class="calculator-card bmi-grid">
+        <form id="bmi-form" class="form-panel">
+          <div class="unit-switch" role="group" aria-label="Measurement units">
+            <button type="button" class="unit-button active" data-unit="metric" aria-pressed="true">Metric</button>
+            <button type="button" class="unit-button" data-unit="imperial" aria-pressed="false">Imperial</button>
+          </div>
+          <div id="metric-fields">
+            <div class="field"><label for="height-cm">Height (cm)</label><input id="height-cm" type="number" min="50" max="275" step="any" value="170"></div>
+            <div class="field"><label for="weight-kg">Weight (kg)</label><input id="weight-kg" type="number" min="10" max="700" step="any" value="70"></div>
+          </div>
+          <div id="imperial-fields" hidden>
+            <div class="field-row">
+              <div class="field"><label for="height-ft">Height (feet)</label><input id="height-ft" type="number" min="1" max="8" step="1" value="5"></div>
+              <div class="field"><label for="height-in">Inches</label><input id="height-in" type="number" min="0" max="11.9" step="any" value="7"></div>
+            </div>
+            <div class="field"><label for="weight-lb">Weight (lb)</label><input id="weight-lb" type="number" min="22" max="1543" step="any" value="154"></div>
+          </div>
+          <button class="button button-primary button-full" type="submit">Calculate my BMI <span>→</span></button>
+          <p class="form-note">BMI is a screening measure, not a medical diagnosis.</p>
+        </form>
+        <div class="result-panel bmi-result" aria-live="polite">
+          <span class="result-label">YOUR BODY MASS INDEX</span>
+          <div class="bmi-number" id="bmi-number">24.2</div>
+          <span class="bmi-category" id="bmi-category">Normal weight</span>
+          <div class="bmi-scale" aria-label="BMI categories">
+            <span class="scale-under"></span><span class="scale-normal"></span><span class="scale-over"></span><span class="scale-obese"></span>
+            <i id="bmi-marker"></i>
+          </div>
+          <div class="scale-labels"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>
+          <div class="result-divider"></div>
+          <div class="result-line"><span>Healthy weight range</span><strong id="healthy-range">53.5–72.0 kg</strong></div>
+          <p class="result-footnote" id="bmi-note">For adults aged 20 and over, a BMI of 18.5–24.9 is generally considered the healthy range.</p>
+        </div>
+      </div>
+      <p class="disclaimer">BMI interpretation is intended for adults aged 20 and over. It may not be appropriate for children, teenagers, pregnant people, athletes, or some older adults. Speak with a qualified healthcare professional for personal advice.</p>
+    </section>
+
+    <section class="faq-section">
+      <span class="eyebrow">GOOD TO KNOW</span><h2>About CalcNest</h2>
+      <div class="faq-grid">
+        <article><h3>Are these calculators free?</h3><p>Yes. Both calculators are free to use, with no account or subscription required.</p></article>
+        <article><h3>Is my information private?</h3><p>Calculations run locally in your browser. The site does not send your entered values to a server.</p></article>
+        <article><h3>How accurate are the results?</h3><p>Results are estimates based on the values you enter. Loan fees and individual health factors are not included.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span> CalcNest</a><p>Free tools for clearer everyday decisions.</p><small>© <span id="year"></span> CalcNest. For informational purposes only.</small></footer>
+</body>
+</html>
