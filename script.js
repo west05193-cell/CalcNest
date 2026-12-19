@@ -83,7 +83,13 @@
     window.location.href = 'results.html?type=bmi';
   });
   ['height-cm','weight-kg','height-ft','height-in','weight-lb'].forEach(id => $(id).addEventListener('input', calculateBmi));
+  const TRACKER_KEY='calcnest-history-v1';
+  function readHistory(){try{const x=JSON.parse(localStorage.getItem(TRACKER_KEY)||'{}');return {loan:Array.isArray(x.loan)?x.loan:[],bmi:Array.isArray(x.bmi)?x.bmi:[]};}catch(_){return {loan:[],bmi:[]};}}
+  function renderTracker(){const d=readHistory();$('loan-history-count').textContent=d.loan.length;$('bmi-history-count').textContent=d.bmi.length;const render=(id,items,label)=>{const node=$(id);node.innerHTML=items.length?items.slice(0,8).map(x=>'<div class="tracker-entry"><span>'+x.summary+'</span><time>'+new Date(x.at).toLocaleString()+'</time></div>').join(''):'<p>No '+label+' history yet.</p>';};render('loan-history-list',d.loan,'loan');render('bmi-history-list',d.bmi,'BMI');}
+  $('clear-tracker').addEventListener('click',()=>{localStorage.removeItem(TRACKER_KEY);renderTracker();});
   $('year').textContent = new Date().getFullYear();
+  renderTracker();
+  window.addEventListener('load',()=>setTimeout(()=>$('app-loader').classList.add('loader-hidden'),300));
   calculateLoan();
   calculateBmi();
 })();
