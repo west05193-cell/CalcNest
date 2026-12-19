@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7ff">
-  <meta name="description" content="Free online loan and BMI calculators. Estimate monthly loan payments, total interest, body mass index and healthy weight range.">
+  <meta name="description" content="Free online calculators for loans, BMI, budgets, savings goals, expenses, EMI, debt payoff and age.">
   <meta name="keywords" content="loan calculator, EMI calculator, BMI calculator, body mass index, free calculator">
   <meta property="og:title" content="CalcNest — Free Online Calculators">
-  <meta property="og:description" content="Simple, private and free loan and BMI calculators.">
-  <title>CalcNest — Free Loan & BMI Calculators</title>
+  <meta property="og:description" content="Simple, private and free everyday calculators.">
+  <title>CalcNest — Free Online Calculators</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -91,6 +91,19 @@
     </section>
 
     <section class="tracker-section" id="tracker"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Calculation Tracker</h2><p>Your previous loan and BMI calculations, saved on this device.</p></div><button class="tracker-clear" id="clear-tracker" type="button">Clear history</button></div><div class="tracker-stats"><article><span>Loan calculations</span><strong id="loan-history-count">0</strong></article><article><span>BMI calculations</span><strong id="bmi-history-count">0</strong></article></div><div class="tracker-lists"><article><h3>Recent loan calculations</h3><div id="loan-history-list" class="tracker-list"><p>No loan history yet.</p></div></article><article><h3>Recent BMI calculations</h3><div id="bmi-history-list" class="tracker-list"><p>No BMI history yet.</p></div></article></div><p class="tracker-privacy">History is stored locally in this browser and is not uploaded.</p></section>
+
+    <section class="tools-section" id="more-tools">
+      <div class="section-heading"><div><span class="eyebrow">03 / EVERYDAY PLANNING</span><h2>More useful calculators</h2><p>Plan a budget, track expenses, set savings goals and make better-informed decisions.</p></div><span class="section-icon" aria-hidden="true">✦</span></div>
+      <div class="tool-grid">
+        <article class="tool-card" id="budget"><span class="tool-number">03</span><h3>Budget Planner</h3><p>Compare monthly income with your planned expenses.</p><form id="budget-form"><label>Monthly income</label><input id="budget-income" type="number" min="0" step="any" value="50000" required><label>Housing</label><input id="budget-housing" type="number" min="0" step="any" value="15000"><label>Food</label><input id="budget-food" type="number" min="0" step="any" value="10000"><label>Transport</label><input id="budget-transport" type="number" min="0" step="any" value="4000"><label>Other expenses</label><input id="budget-other" type="number" min="0" step="any" value="6000"><button class="button button-primary button-full">Calculate budget</button></form><div class="tool-result" id="budget-result" aria-live="polite">Enter your amounts to see your monthly balance.</div></article>
+        <article class="tool-card" id="savings"><span class="tool-number">04</span><h3>Savings Goal Planner</h3><p>Estimate how long it may take to reach your savings target.</p><form id="savings-form"><label>Savings goal</label><input id="saving-target" type="number" min="1" step="any" value="100000" required><label>Already saved</label><input id="saving-current" type="number" min="0" step="any" value="20000"><label>Monthly contribution</label><input id="saving-monthly" type="number" min="1" step="any" value="5000" required><button class="button button-primary button-full">Plan my savings</button></form><div class="tool-result" id="savings-result" aria-live="polite">Your estimated timeline will appear here.</div></article>
+        <article class="tool-card" id="expenses"><span class="tool-number">05</span><h3>Expense Tracker</h3><p>Add expenses and see your spending total. Saved only on this device.</p><form id="expense-form"><label>Expense description</label><input id="expense-name" maxlength="60" placeholder="e.g. Groceries" required><label>Amount (BDT)</label><input id="expense-amount" type="number" min="0.01" step="any" required><button class="button button-primary button-full">Add expense</button></form><div class="expense-total" id="expense-total">Total: ৳0.00</div><div id="expense-list" class="expense-list" aria-live="polite">No expenses added yet.</div><button class="tracker-clear" id="expense-clear" type="button">Clear expenses</button></article>
+        <article class="tool-card" id="emi"><span class="tool-number">06</span><h3>EMI Calculator</h3><p>Calculate an estimated fixed monthly instalment.</p><form id="emi-form"><label>Loan amount</label><input id="emi-amount" type="number" min="1" step="any" value="500000" required><label>Annual interest rate (%)</label><input id="emi-rate" type="number" min="0" max="100" step="any" value="9" required><label>Loan term (months)</label><input id="emi-months" type="number" min="1" max="1200" step="1" value="60" required><button class="button button-primary button-full">Calculate EMI</button></form><div class="tool-result" id="emi-result" aria-live="polite">Your monthly instalment will appear here.</div></article>
+        <article class="tool-card" id="debt"><span class="tool-number">07</span><h3>Debt Payoff Planner</h3><p>Estimate payoff time and interest for a fixed monthly payment.</p><form id="debt-form"><label>Outstanding balance</label><input id="debt-balance" type="number" min="1" step="any" value="100000" required><label>Annual interest rate (%)</label><input id="debt-rate" type="number" min="0" max="1000" step="any" value="12" required><label>Monthly payment</label><input id="debt-payment" type="number" min="1" step="any" value="10000" required><button class="button button-primary button-full">Plan debt payoff</button></form><div class="tool-result" id="debt-result" aria-live="polite">Your payoff estimate will appear here.</div></article>
+        <article class="tool-card" id="age"><span class="tool-number">08</span><h3>Age & Date Calculator</h3><p>Calculate your age on a selected date, including days lived.</p><form id="age-form"><label>Date of birth</label><input id="birth-date" type="date" required><label>Calculate age on</label><input id="age-date" type="date" required><button class="button button-primary button-full">Calculate age</button></form><div class="tool-result" id="age-result" aria-live="polite">Choose two dates to calculate age.</div></article>
+      </div>
+    </section>
+
     <section class="faq-section">
       <span class="eyebrow">GOOD TO KNOW</span><h2>About CalcNest</h2>
       <div class="faq-grid">
