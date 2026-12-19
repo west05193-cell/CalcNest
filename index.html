@@ -13,11 +13,12 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div id="app-loader" class="app-loader" role="status"><div class="calc-loader-mark">C</div><div class="calc-spinner"></div><h2>CalcNest</h2><p>Preparing your calculators…</p></div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="CalcNest home"><span class="brand-mark">C</span> CalcNest</a>
     <nav aria-label="Main navigation">
       <a href="#loan">Loan Calculator</a>
-      <a href="#bmi">BMI Calculator</a>
+      <a href="#bmi">BMI Calculator</a><a href="#tracker">Tracker</a>
     </nav>
   </header>
 
@@ -89,6 +90,7 @@
       <p class="disclaimer">BMI interpretation is intended for adults aged 20 and over. It may not be appropriate for children, teenagers, pregnant people, athletes, or some older adults. Speak with a qualified healthcare professional for personal advice.</p>
     </section>
 
+    <section class="tracker-section" id="tracker"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Calculation Tracker</h2><p>Your previous loan and BMI calculations, saved on this device.</p></div><button class="tracker-clear" id="clear-tracker" type="button">Clear history</button></div><div class="tracker-stats"><article><span>Loan calculations</span><strong id="loan-history-count">0</strong></article><article><span>BMI calculations</span><strong id="bmi-history-count">0</strong></article></div><div class="tracker-lists"><article><h3>Recent loan calculations</h3><div id="loan-history-list" class="tracker-list"><p>No loan history yet.</p></div></article><article><h3>Recent BMI calculations</h3><div id="bmi-history-list" class="tracker-list"><p>No BMI history yet.</p></div></article></div><p class="tracker-privacy">History is stored locally in this browser and is not uploaded.</p></section>
     <section class="faq-section">
       <span class="eyebrow">GOOD TO KNOW</span><h2>About CalcNest</h2>
       <div class="faq-grid">
